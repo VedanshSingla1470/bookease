@@ -13,6 +13,7 @@ import availabilityRoutes from "./modules/availability/routes/availability.route
 import bookingRoutes from "./modules/bookings/routes/booking.routes.js";
 import notificationRoutes from "./modules/notifications/routes/notification.routes.js";
 import reviewRoutes from "./modules/reviews/routes/review.routes.js";
+import analyticsRoutes from "./modules/analytics/routes/analytics.routes.js";
 
 const app = express();
 
@@ -79,6 +80,11 @@ app.use(
 app.use(
   "/api/v1/organizations/:organizationId/reviews",
   reviewRoutes
+);
+
+app.use(
+  "/api/v1/organizations/:organizationId/analytics",
+  analyticsRoutes
 );
 
 // Health check
