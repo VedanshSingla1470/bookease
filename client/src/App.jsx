@@ -26,6 +26,8 @@ import ReviewsPage from "./pages/dashboard/ReviewsPage";
 import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
 
+import PublicBookingPage from "./pages/public/PublicBookingPage";
+
 
 function HomePage() {
   return (
@@ -100,6 +102,7 @@ export default function App() {
               path="/onboarding"
               element={<OnboardingPage />}
             />
+            <Route path="/book/:slug" element={<PublicBookingPage />} />
 
             <Route path="/dashboard" element={<DashboardRoutes />}>
               <Route index element={<DashboardHome />} />
