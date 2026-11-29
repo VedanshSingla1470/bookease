@@ -17,3 +17,19 @@ export const getBookingById = async (organizationId, bookingId) => {
 
   return response.data;
 };
+
+export const completeBooking = async (organizationId, bookingId) => {
+  const response = await api.patch(
+    `/organizations/${organizationId}/bookings/${bookingId}/complete`
+  );
+
+  return response.data;
+};
+
+export const markBookingNoShow = async (organizationId, bookingId) => {
+  const response = await api.patch(
+    `/organizations/${organizationId}/bookings/${bookingId}/no-show`
+  );
+
+  return response.data;
+};

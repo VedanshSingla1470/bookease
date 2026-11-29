@@ -19,6 +19,11 @@ import {
   cancelBookingController,
 } from "../controllers/booking.controller.js";
 
+import {
+  completeBooking,
+  markBookingNoShow,
+} from "../controllers/booking-lifecycle.controller.js";
+
 const router = Router({
   mergeParams: true,
 });
@@ -85,4 +90,17 @@ router.get(
   getOrganizationBookingsController
 );
 
+router.patch(
+  "/:bookingId/complete",
+  authenticate,
+  requireOrganizationRole("OWNER", "ADMIN", "STAFF"),
+  completeBooking
+);
+
+router.patch(
+  "/:bookingId/no-show",
+  authenticate,
+  requireOrganizationRole("OWNER", "ADMIN", "STAFF"),
+  markBookingNoShow
+);
 export default router;
