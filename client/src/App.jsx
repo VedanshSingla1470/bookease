@@ -18,6 +18,8 @@ import RegisterPage from "./pages/auth/RegisterPage";
 import DashboardHome from "./pages/dashboard/DashboardHome";
 import ComingSoon from "./pages/dashboard/ComingSoon";
 
+import OnboardingPage from "./pages/dashboard/OnboardingPage";
+
 function HomePage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-5 text-white">
@@ -72,6 +74,7 @@ function DashboardRoutes() {
   );
 }
 
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -84,8 +87,12 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
           </Route>
 
+          {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/onboarding" element={<OnboardingPage />} />
+            <Route
+              path="/onboarding"
+              element={<OnboardingPage />}
+            />
 
             <Route path="/dashboard" element={<DashboardRoutes />}>
               <Route index element={<DashboardHome />} />
