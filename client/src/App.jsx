@@ -27,6 +27,7 @@ import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
 
 import PublicBookingPage from "./pages/public/PublicBookingPage";
+import CustomerBookingsPage from "./pages/public/CustomerBookingsPage";
 
 
 function HomePage() {
@@ -96,11 +97,16 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
           </Route>
 
+
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
             <Route
               path="/onboarding"
               element={<OnboardingPage />}
+            />
+            <Route
+              path="/my-bookings"
+              element={<CustomerBookingsPage />}
             />
             <Route path="/book/:slug" element={<PublicBookingPage />} />
 

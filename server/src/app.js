@@ -16,6 +16,8 @@ import reviewRoutes from "./modules/reviews/routes/review.routes.js";
 import analyticsRoutes from "./modules/analytics/routes/analytics.routes.js";
 import publicRoutes from "./modules/public/routes/public.routes.js";
 
+import customerBookingRoutes from "./modules/bookings/routes/customer-booking.routes.js";
+
 const app = express();
 
 // Security middleware
@@ -89,6 +91,8 @@ app.use(
 );
 
 app.use("/api/v1/public", publicRoutes);
+
+app.use("/api/v1/customer/bookings", customerBookingRoutes);
 
 // Health check
 app.get("/api/v1/health", (req, res) => {
