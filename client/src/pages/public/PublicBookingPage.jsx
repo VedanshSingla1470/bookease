@@ -22,9 +22,12 @@ import {
 } from "../../services/publicBooking.service";
 
 const unwrap = (response, key) => {
-  const data = response?.data ?? response;
+  const root = response?.data ?? response;
+  const data = root?.data ?? root;
 
-  if (key && data?.[key] !== undefined) return data[key];
+  if (key && data?.[key] !== undefined) {
+    return data[key];
+  }
 
   return data;
 };
@@ -106,8 +109,8 @@ export default function PublicBookingPage() {
     } catch (err) {
       setError(
         err.response?.data?.message ||
-          err.message ||
-          "Unable to load this business."
+        err.message ||
+        "Unable to load this business."
       );
     } finally {
       setLoading(false);
@@ -157,7 +160,7 @@ export default function PublicBookingPage() {
       setAvailability([]);
       setError(
         err.response?.data?.message ||
-          "Unable to load available appointment times."
+        "Unable to load available appointment times."
       );
     } finally {
       setLoadingSlots(false);
@@ -206,7 +209,10 @@ export default function PublicBookingPage() {
     try {
       const result = await createPublicBooking(organizationId, {
         serviceId: getId(selectedService),
-        staffId: selectedStaff === "any" ? undefined : selectedStaff,
+        staffId:
+          selectedStaff === "any"
+            ? selectedSlot.staffId
+            : selectedStaff,
         startAt: selectedSlot.startAt,
         timezone: organization.timezone || "Asia/Kolkata",
         customerNotes: customerNotes.trim(),
@@ -223,7 +229,7 @@ export default function PublicBookingPage() {
     } catch (err) {
       setError(
         err.response?.data?.message ||
-          "Booking could not be completed. Please try another slot."
+        "Booking could not be completed. Please try another slot."
       );
     } finally {
       setSubmitting(false);
@@ -293,19 +299,17 @@ export default function PublicBookingPage() {
           {steps.map((label, index) => (
             <div key={label} className="flex flex-1 items-center gap-2">
               <div
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
-                  index <= step
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${index <= step
                     ? "bg-indigo-600 text-white"
                     : "bg-gray-200 text-gray-500"
-                }`}
+                  }`}
               >
                 {index < step ? <CheckCircle2 size={17} /> : index + 1}
               </div>
 
               <span
-                className={`hidden text-xs font-medium sm:block ${
-                  index <= step ? "text-indigo-700" : "text-gray-400"
-                }`}
+                className={`hidden text-xs font-medium sm:block ${index <= step ? "text-indigo-700" : "text-gray-400"
+                  }`}
               >
                 {label}
               </span>
@@ -397,11 +401,10 @@ export default function PublicBookingPage() {
             <div className="space-y-3">
               <button
                 onClick={() => setSelectedStaff("any")}
-                className={`w-full rounded-xl border bg-white p-4 text-left ${
-                  selectedStaff === "any"
+                className={`w-full rounded-xl border bg-white p-4 text-left ${selectedStaff === "any"
                     ? "border-indigo-500 ring-2 ring-indigo-100"
                     : "border-gray-200"
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <div className="rounded-full bg-indigo-50 p-3 text-indigo-600">
@@ -436,11 +439,10 @@ export default function PublicBookingPage() {
                     <button
                       key={memberId}
                       onClick={() => setSelectedStaff(memberId)}
-                      className={`w-full rounded-xl border bg-white p-4 text-left ${
-                        selectedStaff === memberId
+                      className={`w-full rounded-xl border bg-white p-4 text-left ${selectedStaff === memberId
                           ? "border-indigo-500 ring-2 ring-indigo-100"
                           : "border-gray-200"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         <div className="rounded-full bg-gray-100 p-3 text-gray-600">
@@ -531,22 +533,21 @@ export default function PublicBookingPage() {
 
                       const timeLabel = startAt
                         ? new Date(startAt).toLocaleTimeString([], {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                            timeZone:
-                              organization?.timezone || "Asia/Kolkata",
-                          })
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          timeZone:
+                            organization?.timezone || "Asia/Kolkata",
+                        })
                         : slot.label || "Available";
 
                       return (
                         <button
                           key={slotKey}
                           onClick={() => setSelectedSlot({ ...slot, startAt })}
-                          className={`rounded-lg border px-3 py-3 text-sm font-medium ${
-                            selectedSlot?.startAt === startAt
+                          className={`rounded-lg border px-3 py-3 text-sm font-medium ${selectedSlot?.startAt === startAt
                               ? "border-indigo-600 bg-indigo-50 text-indigo-700"
                               : "border-gray-200 text-gray-700 hover:border-indigo-400"
-                          }`}
+                            }`}
                         >
                           {timeLabel}
                         </button>
