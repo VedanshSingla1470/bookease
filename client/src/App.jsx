@@ -22,6 +22,7 @@ import BookingsPage from "./pages/dashboard/BookingsPage";
 import OnboardingPage from "./pages/dashboard/OnboardingPage";
 import StaffPage from "./pages/dashboard/StaffPage";
 import AvailabilityPage from "./pages/dashboard/AvailabilityPage";
+import ReviewsPage from "./pages/dashboard/ReviewsPage";
 
 
 function HomePage() {
@@ -109,10 +110,7 @@ export default function App() {
 
               <Route path="availability" element={<AvailabilityPage />} />
 
-              <Route
-                path="reviews"
-                element={<ComingSoon title="Reviews" />}
-              />
+              <Route path="reviews" element={<ReviewsPage />} />
 
               <Route
                 path="analytics"
