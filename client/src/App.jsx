@@ -24,6 +24,7 @@ import StaffPage from "./pages/dashboard/StaffPage";
 import AvailabilityPage from "./pages/dashboard/AvailabilityPage";
 import ReviewsPage from "./pages/dashboard/ReviewsPage";
 import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
+import SettingsPage from "./pages/dashboard/SettingsPage";
 
 
 function HomePage() {
@@ -115,10 +116,7 @@ export default function App() {
 
               <Route path="analytics" element={<AnalyticsPage />} />
 
-              <Route
-                path="settings"
-                element={<ComingSoon title="Settings" />}
-              />
+              <Route path="settings" element={<SettingsPage />} />
             </Route>
           </Route>
 

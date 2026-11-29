@@ -11,6 +11,16 @@ export const createOrganization = async (organizationData) => {
     "/organizations",
     organizationData
   );
+  return response.data;
+};
+
+
+export const updateOrganization = async (organizationId, organizationData) => {
+  const response = await api.patch(
+    `/organizations/${organizationId}`,
+    organizationData
+  );
 
   return response.data;
 };
+
