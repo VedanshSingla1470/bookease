@@ -18,6 +18,7 @@ import RegisterPage from "./pages/auth/RegisterPage";
 import DashboardHome from "./pages/dashboard/DashboardHome";
 import ComingSoon from "./pages/dashboard/ComingSoon";
 import ServicesPage from "./pages/dashboard/ServicesPage";
+import BookingsPage from "./pages/dashboard/BookingsPage";
 import OnboardingPage from "./pages/dashboard/OnboardingPage";
 import StaffPage from "./pages/dashboard/StaffPage";
 import AvailabilityPage from "./pages/dashboard/AvailabilityPage";
@@ -100,10 +101,7 @@ export default function App() {
             <Route path="/dashboard" element={<DashboardRoutes />}>
               <Route index element={<DashboardHome />} />
 
-              <Route
-                path="bookings"
-                element={<ComingSoon title="Bookings" />}
-              />
+              <Route path="bookings" element={<BookingsPage />} />
 
               <Route path="services" element={<ServicesPage />} />
 
