@@ -20,6 +20,7 @@ import ComingSoon from "./pages/dashboard/ComingSoon";
 import ServicesPage from "./pages/dashboard/ServicesPage";
 import OnboardingPage from "./pages/dashboard/OnboardingPage";
 import StaffPage from "./pages/dashboard/StaffPage";
+import AvailabilityPage from "./pages/dashboard/AvailabilityPage";
 
 
 function HomePage() {
@@ -108,10 +109,7 @@ export default function App() {
 
               <Route path="staff" element={<StaffPage />} />
 
-              <Route
-                path="availability"
-                element={<ComingSoon title="Availability" />}
-              />
+              <Route path="availability" element={<AvailabilityPage />} />
 
               <Route
                 path="reviews"
