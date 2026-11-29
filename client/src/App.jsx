@@ -23,6 +23,7 @@ import OnboardingPage from "./pages/dashboard/OnboardingPage";
 import StaffPage from "./pages/dashboard/StaffPage";
 import AvailabilityPage from "./pages/dashboard/AvailabilityPage";
 import ReviewsPage from "./pages/dashboard/ReviewsPage";
+import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
 
 
 function HomePage() {
@@ -112,10 +113,7 @@ export default function App() {
 
               <Route path="reviews" element={<ReviewsPage />} />
 
-              <Route
-                path="analytics"
-                element={<ComingSoon title="Analytics" />}
-              />
+              <Route path="analytics" element={<AnalyticsPage />} />
 
               <Route
                 path="settings"
