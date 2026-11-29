@@ -17,6 +17,7 @@ import analyticsRoutes from "./modules/analytics/routes/analytics.routes.js";
 import publicRoutes from "./modules/public/routes/public.routes.js";
 
 import customerBookingRoutes from "./modules/bookings/routes/customer-booking.routes.js";
+import platformAdminRoutes from "./modules/platform-admin/routes/platform-admin.routes.js";
 
 const app = express();
 
@@ -93,6 +94,8 @@ app.use(
 app.use("/api/v1/public", publicRoutes);
 
 app.use("/api/v1/customer/bookings", customerBookingRoutes);
+
+app.use("/api/v1/platform-admin", platformAdminRoutes);
 
 // Health check
 app.get("/api/v1/health", (req, res) => {
