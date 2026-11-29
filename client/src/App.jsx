@@ -29,6 +29,13 @@ import SettingsPage from "./pages/dashboard/SettingsPage";
 import PublicBookingPage from "./pages/public/PublicBookingPage";
 import CustomerBookingsPage from "./pages/public/CustomerBookingsPage";
 
+import PlatformAdminRoute from "./components/common/PlatformAdminRoute";
+import PlatformAdminLayout from "./layouts/PlatformAdminLayout";
+
+import PlatformAdminDashboard from "./pages/admin/PlatformAdminDashboard";
+import PlatformOrganizationsPage from "./pages/admin/PlatformOrganizationsPage";
+import PlatformUsersPage from "./pages/admin/PlatformUsersPage";
+
 
 function HomePage() {
   return (
@@ -91,6 +98,17 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/" element={<HomePage />} />
+
+          <Route element={<PlatformAdminRoute />}>
+            <Route path="/admin" element={<PlatformAdminLayout />}>
+              <Route index element={<PlatformAdminDashboard />} />
+              <Route
+                path="organizations"
+                element={<PlatformOrganizationsPage />}
+              />
+              <Route path="users" element={<PlatformUsersPage />} />
+            </Route>
+          </Route>
 
           <Route element={<AuthLayout />}>
             <Route path="/login" element={<LoginPage />} />
