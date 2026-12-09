@@ -1,7 +1,9 @@
 
 services:
   backend:
-    image: node:22-alpine
+    build:
+      context: ./server
+      dockerfile: Dockerfile
     container_name: bookease-backend
     working_dir: /app
     command: sh -c "npm install && npm run dev"
@@ -14,10 +16,12 @@ services:
       - ./server/.env
     environment:
       MONGODB_URI: mongodb://mongo:27017/bookease?replicaSet=rs0
+      MONGOMS_VERSION: "8.0.0"
+      MONGOMS_DOWNLOAD_DIR: /app/node_modules/.cache/mongodb-binaries
     depends_on:
       mongo-init:
         condition: service_completed_successfully
-
+     
   frontend:
     image: node:22-alpine
     container_name: bookease-frontend
@@ -60,3 +64,4 @@ volumes:
   backend_node_modules:
   frontend_node_modules:
   mongodb_data:
+  mongodb_test_binary_cache:
